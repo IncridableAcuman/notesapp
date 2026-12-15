@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App — Eslatmalar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="logo">
+          <span class="logo-icon">📝</span>
+          <div>
+            <h1>Notes App</h1>
+            <p>Eslatmalaringizni yarating va saqlang</p>
+          </div>
+        </div>
+        <div class="stats">
+          <span id="totalCount">0 ta eslatma</span>
+          <span id="pinnedCount" class="pinned-stat"></span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="Eslatma qidirish... (sarlavha yoki matn)">
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtr">
+          <button class="filter-btn active" data-filter="all" type="button">Barchasi</button>
+          <button class="filter-btn" data-filter="pinned" type="button">📌 Qadalganlar</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Eslatma yaratish / tahrirlash formasi -->
+      <section class="note-form-card">
+        <h2 id="formTitle">➕ Yangi eslatma</h2>
+        <form id="noteForm">
+          <input type="text" id="noteTitle" placeholder="Sarlavha (masalan: Dars vazifasi)" maxlength="100" required>
+          <textarea id="noteContent" rows="4" placeholder="Eslatmani yozing..." required></textarea>
+
+          <div class="form-row">
+            <div class="color-picker" aria-label="Rang tanlash">
+              <span>Rang:</span>
+              <label class="color-dot" style="--dot:#fff8c9"><input type="radio" name="color" value="yellow" checked><span></span></label>
+              <label class="color-dot" style="--dot:#d3f8df"><input type="radio" name="color" value="green"><span></span></label>
+              <label class="color-dot" style="--dot:#d6eaff"><input type="radio" name="color" value="blue"><span></span></label>
+              <label class="color-dot" style="--dot:#ffe0e6"><input type="radio" name="color" value="pink"><span></span></label>
+              <label class="color-dot" style="--dot:#e8ddff"><input type="radio" name="color" value="purple"><span></span></label>
+              <label class="color-dot" style="--dot:#ffffff"><input type="radio" name="color" value="white"><span></span></label>
+            </div>
+
+            <label class="pin-label">
+              <input type="checkbox" id="notePinned">
+              📌 Qadash
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveBtn" class="btn btn-primary">💾 Saqlash</button>
+            <button type="button" id="cancelBtn" class="btn btn-ghost hidden">Bekor qilish</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Bo'sh holat -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🗒️</div>
+        <h3 id="emptyTitle">Hali eslatmalar yo'q</h3>
+        <p id="emptyText">Birinchi eslatmangizni yuqoridagi formadan yarating. U brauzeringizda (LocalStorage) saqlanadi.</p>
+      </div>
+
+      <!-- Eslatmalar -->
+      <section id="notesGrid" class="notes-grid" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+      <p>Ma'lumotlar <strong>localStorage</strong> da saqlanadi — sahifani yangilasangiz ham yo'qolmaydi.</p>
+      <button id="clearAllBtn" class="btn btn-danger-text" type="button">Barchasini o'chirish</button>
+    </footer>
+  </div>
+
+  <!-- Tasdiqlash modali -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>🗑️ Eslatmani o'chirish?</h3>
+      <p id="confirmText">Bu eslatma butunlay o'chiriladi.</p>
+      <div class="modal-actions">
+        <button id="confirmCancel" class="btn btn-ghost" type="button">Yo'q</button>
+        <button id="confirmOk" class="btn btn-danger" type="button">O'chirish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
